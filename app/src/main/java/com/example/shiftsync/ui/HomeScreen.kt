@@ -46,6 +46,7 @@ fun HomeScreen(
     userName: String = "Guest",
     onAddManualEntry: () -> Unit,
     onCalendarView: () -> Unit = {},
+    onSummary: () -> Unit = {},
     onNotifications: () -> Unit = {},
     onProfile: () -> Unit = {}
 ) {
@@ -114,6 +115,7 @@ fun HomeScreen(
             BottomNavBar(selected = 0, onNavigate = { index ->
                 when (index) {
                     1 -> onCalendarView()
+                    2 -> onSummary()
                     4 -> onProfile()
                 }
             })
@@ -182,33 +184,6 @@ fun HomeScreen(
             }
 
             Spacer(Modifier.height(20.dp))
-
-            // ── Stats cards ──────────────────────────────────────────
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                StatsCard(
-                    modifier = Modifier.weight(1f),
-                    icon = Icons.Default.AccessTime,
-                    label = "THIS WEEK",
-                    value = if (isClocked) formatDuration(elapsedMinutes) else "32.5 hrs",
-                    sub = null,
-                    progress = 0.78f
-                )
-                StatsCard(
-                    modifier = Modifier.weight(1f),
-                    icon = Icons.Default.AttachMoney,
-                    label = "EST. EARNINGS",
-                    value = "$780",
-                    valueSuffix = ".00",
-                    sub = "+12% from last week",
-                    subColor = GreenAccent,
-                    progress = null
-                )
-            }
-
-            Spacer(Modifier.height(16.dp))
 
             // ── Current shift / clock-in card ────────────────────────
             Box(
@@ -483,54 +458,6 @@ fun HomeScreen(
 // ── Helper composables ────────────────────────────────────────────────────────
 
 @Composable
-private fun StatsCard(
-    modifier: Modifier = Modifier,
-    icon: ImageVector,
-    label: String,
-    value: String,
-    valueSuffix: String? = null,
-    sub: String? = null,
-    subColor: Color = TextSecondary,
-    progress: Float? = null
-) {
-    Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = DarkCard)
-    ) {
-        val dimens = LocalDimens.current
-        Column(modifier = Modifier.padding(dimens.spaceMedium)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(dimens.iconSmall))
-                Spacer(Modifier.width(6.dp))
-                Text(label, color = TextSecondary, fontSize = dimens.fontCaption, fontWeight = FontWeight.SemiBold, letterSpacing = 0.5.sp)
-            }
-            Spacer(Modifier.height(dimens.spaceSmall))
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text(value, color = TextPrimary, fontSize = dimens.statsValueSize, fontWeight = FontWeight.ExtraBold)
-                if (valueSuffix != null) Text(valueSuffix, color = TextSecondary, fontSize = dimens.fontBody, modifier = Modifier.padding(bottom = 3.dp))
-            }
-            if (progress != null) {
-                Spacer(Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp)),
-                    color = ShiftBlue,
-                    trackColor = DarkBg
-                )
-            }
-            if (sub != null) {
-                Spacer(Modifier.height(4.dp))
-                Text(sub, color = subColor, fontSize = 11.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
-        }
-    }
-}
-
-@Composable
 private fun UpcomingShiftRow(dayAbbr: String, dayNum: String, time: String, role: String) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -572,7 +499,7 @@ fun BottomNavBar(selected: Int, onNavigate: (Int) -> Unit = {}) {
         val items = listOf(
             Pair(Icons.Default.Home, "Home"),
             Pair(Icons.Default.CalendarToday, "Schedule"),
-            Pair(Icons.Default.SyncAlt, "Trade"),
+            Pair(Icons.Default.Summarize, "Summary"),
             Pair(Icons.Default.MonetizationOn, "Earnings"),
             Pair(Icons.Default.Person, "Profile")
         )

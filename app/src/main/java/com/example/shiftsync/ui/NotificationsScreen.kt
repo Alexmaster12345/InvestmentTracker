@@ -42,7 +42,7 @@ private val sampleNotifs = listOf(
     NotifItem(Icons.Default.Warning, OrangeAccent,
         "Schedule Updated", "Manager updated your schedule for next week.", "2 days ago"),
     NotifItem(Icons.Default.Info, TextSecondary,
-        "App Update", "ShiftSync v2.1 is available with new features.", "3 days ago"),
+        "App Update", "InvestmentTracker v2.1 is available with new features.", "3 days ago"),
 )
 
 @Composable

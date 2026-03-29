@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ShiftSync"
+rootProject.name = "InvestmentTracker"
 include(":app")
  

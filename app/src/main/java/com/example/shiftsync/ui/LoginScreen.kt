@@ -68,7 +68,7 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
             ) {
                 Icon(
                     imageVector = Icons.Default.SyncAlt,
-                    contentDescription = "ShiftSync",
+                    contentDescription = "InvestmentTracker",
                     tint = Color.White,
                     modifier = Modifier.size((46 * dimens.scaleFactor).dp)
                 )
@@ -78,7 +78,7 @@ fun LoginScreen(onLoginSuccess: (String) -> Unit) {
 
             // ── Brand name ────────────────────────────────────────────
             Text(
-                text = "ShiftSync",
+                text = "InvestmentTracker",
                 color = ShiftBlue,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = (30 * dimens.scaleFactor).sp,

@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Screen { LOGIN, HOME, MANUAL_ENTRY, CALENDAR, NOTIFICATIONS, PROFILE, NOTIFICATION_SETTINGS }
+private enum class Screen { LOGIN, HOME, MANUAL_ENTRY, CALENDAR, SUMMARY, NOTIFICATIONS, PROFILE, NOTIFICATION_SETTINGS }
 
 @Composable
 fun ShiftSyncApp() {
@@ -60,6 +60,7 @@ fun ShiftSyncApp() {
             userName          = userName,
             onAddManualEntry  = { screen = Screen.MANUAL_ENTRY },
             onCalendarView    = { screen = Screen.CALENDAR },
+            onSummary         = { screen = Screen.SUMMARY },
             onNotifications   = { screen = Screen.NOTIFICATIONS },
             onProfile         = { screen = Screen.PROFILE }
         )
@@ -67,6 +68,9 @@ fun ShiftSyncApp() {
             onBack = { screen = Screen.HOME }
         )
         Screen.CALENDAR -> CalendarScreen(
+            onBack = { screen = Screen.HOME }
+        )
+        Screen.SUMMARY -> SummaryScreen(
             onBack = { screen = Screen.HOME }
         )
         Screen.NOTIFICATIONS -> NotificationsScreen(

@@ -150,7 +150,7 @@ fun ProfileScreen(
             SectionHeader("SUPPORT")
             ProfileRow(Icons.Default.QuestionAnswer, "Help & FAQ", TextSecondary)
             ProfileRow(Icons.Default.Shield, "Privacy Policy", TextSecondary)
-            ProfileRow(Icons.Default.Info, "About ShiftSync", TextSecondary)
+            ProfileRow(Icons.Default.Info, "About InvestmentTracker", TextSecondary)
 
             Spacer(Modifier.height(24.dp))
 
